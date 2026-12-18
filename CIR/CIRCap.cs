@@ -37,14 +37,14 @@ namespace CIRProcess
         /// <returns>The cap matrix.</returns>
         public static Matrix CIRCapMatrix(Vector maturities, Vector strikes, double tau, double r0, Vector cirParameters)
         {
-            int numCapletYear = (int)Math.Round(1.0 / tau);
+            int numCapletYear = LegacyCast.ToInt32(Math.Round(1.0 / tau));
             int nStrikes = strikes.Length;
             Vector numPrime = 1 + strikes * tau;
             Vector xPrime = new Vector(numPrime.Length);
             for (int i = 0; i < numPrime.Length; i++)
                 xPrime[i] = 1.0 / numPrime[i];
             Vector matAll = Vector.Linspace(tau, maturities[Range.End],
-                                            ((int)maturities[Range.End]) * numCapletYear);
+                                            (LegacyCast.ToInt32(maturities[Range.End])) * numCapletYear);
             int npay = matAll.Length - 1;
             Matrix cirCapletMatrix = new Matrix(npay, nStrikes);
             for (int i = 0; i < nStrikes; i++)
@@ -63,7 +63,7 @@ namespace CIRProcess
             Matrix cirCap = new Matrix(maturities.Length, strikes.Length);
             int[] index = new int[maturities.Length];
             for (int i = 0; i < maturities.Length; i++)
-                index[i] = ((int)Math.Round(maturities[i])) * numCapletYear - 2;
+                index[i] = (LegacyCast.ToInt32(Math.Round(maturities[i]))) * numCapletYear - 2;
             for (int i = 0; i < maturities.Length; i++)
                 cirCap[i, Range.All] = cirCapletSum[index[i], Range.All];
             return cirCap;

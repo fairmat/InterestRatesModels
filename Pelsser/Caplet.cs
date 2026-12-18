@@ -194,7 +194,7 @@ namespace Pelsser.Calibration
             double s = model.sigma1.fV();
             int col = rk.Length;
 
-            int NP = (int)(1 + tOss[tOss.Length - 1] * 252);
+            int NP = LegacyCast.ToInt32(1 + tOss[tOss.Length - 1] * 252);
             double[] dates = new double[NP];
             double step = mat[mat.Length - 1] / (NP - 1);
             for (int z = 0; z < NP; z++)
@@ -276,7 +276,7 @@ namespace Pelsser.Calibration
                 for (int c = 0; c < rk.Length; c++)
                 {
                         double current = 0;
-                        for (int ci = 0; ci < (int)(tOss[r] / deltaK) - 1; ci++)
+                        for (int ci = 0; ci < LegacyCast.ToInt32(tOss[r] / deltaK) - 1; ci++)
                             current += caplets[ci, c];
                         caps[r, c] = current;
                 }

@@ -109,7 +109,7 @@ namespace HullAndWhiteOneFactor
         {
             double KK = 1.0 / (1.0 + K * deltaK);
             double NP = Math.Round(T / deltaK);
-            int np = (int)NP;
+            int np = LegacyCast.ToInt32(NP);
             double CA = 0;
             double[] s = new double[np];
             s[0] = deltaK;
@@ -149,7 +149,7 @@ namespace HullAndWhiteOneFactor
         {
             double KK = 1.0 / (1.0 + K * deltaK);
             double NP = Math.Round(T / deltaK);
-            int np = (int)NP;
+            int np = LegacyCast.ToInt32(NP);
             double FL = 0;
             double[] s = new double[np];
             s[0] = deltaK;

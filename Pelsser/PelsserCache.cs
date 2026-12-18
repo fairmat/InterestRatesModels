@@ -19,6 +19,7 @@
 using System;
 using System.Collections.Generic;
 using System.Text;
+using DVPLI;
 
 namespace Pelsser
 {
@@ -128,7 +129,7 @@ namespace Pelsser
             if (this.instance.CacheDates[this.instance.CacheDates.Length - 1] < s || 1.0 / cached_dt < ipy)
             {
                 double dt = 1.0 / ipy;
-                double[] newDates = new double[(int)(1 + s * ipy)];
+                double[] newDates = new double[LegacyCast.ToInt32(1 + s * ipy)];
                 for (int j = 0; j < newDates.Length; j++)
                     newDates[j] = j * dt;
 
