@@ -115,7 +115,7 @@ namespace HullAndWhiteOneFactor
             {
                 for (int j = 0; j < swapDuration.Length; j++)
                 {
-                    npayment = (int)(swapDuration[j] / deltaK);
+                    npayment = LegacyCast.ToInt32(swapDuration[j] / deltaK);
                     swapPayDate = Vector.Linspace(swaptionMaturity[i] + deltaK, swaptionMaturity[i] + swapDuration[j], npayment);
                     FSR = this.ForwardSwapRate(swaptionMaturity[i], swapPayDate);
                     result[i, j] = this.HWSwaption(a, sigma, 1000.0, FSR, swaptionMaturity[i], swapPayDate);
@@ -148,7 +148,7 @@ namespace HullAndWhiteOneFactor
 
         public double HWSwaption(double a, double sigma, double l, double k, double swaptionMaturity, double swapDuration,double deltaK)
         {
-            int npayment = (int)(swapDuration / deltaK);
+            int npayment = LegacyCast.ToInt32(swapDuration / deltaK);
             var swapPayDate = Vector.Linspace(swaptionMaturity + deltaK, swaptionMaturity + swapDuration, npayment);
             return HWSwaption(a, sigma, l, k, swaptionMaturity, swapPayDate);
         }
