@@ -178,7 +178,7 @@ namespace Pelsser.Calibration
             }
 
             // Maturity goes from 0 to the last item with step deltaK.
-            Vector maturity = new Vector((int)(1.0 + capMat[capMat.Length - 1] / deltak));
+            Vector maturity = new Vector(LegacyCast.ToInt32(1.0 + capMat[capMat.Length - 1] / deltak));
             for (int l = 0; l < maturity.Length; l++)
                 maturity[l] = deltak * l;
 
